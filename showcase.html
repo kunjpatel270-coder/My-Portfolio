@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <!-- awesom font css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #071225;
+    }
+
+    .case-study-section {
+      min-height: 100vh;
+      padding: 120px 20px;
+      background:
+        radial-gradient(circle at 85% 18%, rgba(255, 113, 55, 0.16), transparent 28%),
+        radial-gradient(circle at 15% 85%, rgba(38, 92, 190, 0.16), transparent 26%),
+        #071225;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .case-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      align-items: center;
+      gap: 80px;
+    }
+
+    /* Left Content */
+
+    .case-content {
+      max-width: 580px;
+    }
+
+    .case-badge {
+      display: inline-block;
+      padding: 13px 26px;
+      margin-bottom: 38px;
+      background: rgba(47, 98, 255, 0.18);
+      color: #4d78ff;
+      border-radius: 40px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .case-content h1 {
+      font-size: clamp(48px, 6vw, 78px);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 34px;
+    }
+
+    .case-content p {
+      max-width: 650px;
+      color: #c8d8ff;
+      font-size: 22px;
+      line-height: 1.75;
+      margin-bottom: 46px;
+    }
+
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+
+    .case-tags span {
+      padding: 17px 30px;
+      min-width: 130px;
+      text-align: center;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      backdrop-filter: blur(12px);
+    }
+
+    .case-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 32px;
+      background: #ff792e;
+      color: #ffffff;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 18px 35px rgba(255, 121, 46, 0.28);
+      transition: 0.3s ease;
+    }
+
+    .case-btn:hover {
+      transform: translateY(-4px);
+      background: #ff8a45;
+      box-shadow: 0 24px 45px rgba(255, 121, 46, 0.38);
+    }
+
+    /* Right Preview */
+
+    .case-preview {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .preview-card {
+      width: 100%;
+      max-width: 610px;
+      padding: 26px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #100b45, #09062d);
+      border: 1px solid rgba(139, 73, 255, 0.55);
+      box-shadow:
+        0 0 55px rgba(118, 68, 255, 0.28),
+        0 35px 80px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .preview-card::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(149, 78, 255, 0.45);
+      pointer-events: none;
+    }
+
+    .preview-card img {
+      width: 100%;
+      display: block;
+      border-radius: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-project-outline {
+      border: 1px solid #ff7b2c;
+      color: #ff7b2c;
+      padding: 15px 28px;
+      border-radius: 14px;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .btn-project-outline:hover {
+      background: #ff7b2c;
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 992px) {
+      .case-study-section {
+        padding: 80px 20px;
+      }
+
+      .case-container {
+        grid-template-columns: 1fr;
+        gap: 60px;
+        text-align: center;
+      }
+
+      .case-content {
+        max-width: 100%;
+        margin: 0 auto;
+      }
+
+      .case-content p {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 18px;
+      }
+
+      .case-tags {
+        justify-content: center;
+      }
+
+      .preview-card {
+        max-width: 620px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .case-study-section {
+        padding: 60px 16px;
+      }
+
+      .case-badge {
+        font-size: 13px;
+        padding: 11px 22px;
+        margin-bottom: 28px;
+      }
+
+      .case-content h1 {
+        font-size: 42px;
+        letter-spacing: -1px;
+      }
+
+      .case-content p {
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .case-tags span {
+        width: 100%;
+        padding: 15px 20px;
+      }
+
+      .case-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .preview-card {
+        padding: 16px;
+        border-radius: 22px;
+      }
+
+      .preview-card::before {
+        inset: 10px;
+        border-radius: 18px;
+      }
+
+      .preview-card img {
+        border-radius: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="case-study-section">
+    <div class="case-container">
+
+      <!-- Left Content -->
+      <div class="case-content">
+        <span class="case-badge">UI/UX Case Study</span>
+
+        <h1>
+          Kiddos <br>
+          Educational <br>
+          Platform
+        </h1>
+
+        <p>
+          Created a modern educational platform experience focused
+          on child-friendly visuals, responsive layouts, and structured
+          learning interaction.
+        </p>
+
+        <div class="case-tags">
+          <span>Responsive Design</span>
+          <span>UI Design</span>
+          <span>UX Strategy</span>
+        </div>
+
+        <a href="https://kiddos-site.vercel.app/" class="btn btn-project-outline">
+          <i class="fa-regular fa-eye me-3"></i>
+          Live Preview
+        </a>
+      </div>
+
+      <!-- Right Preview -->
+      <div class="case-preview">
+        <div class="preview-card">
+          <img src="IMG/Kiddos Project.png" alt="Kiddos Educational Platform Preview">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+
+</html>
